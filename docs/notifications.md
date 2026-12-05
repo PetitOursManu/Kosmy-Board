@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # Notifications : guide d'intégration
 
 Une appli reliée au Board par la [connexion unique](integration.md) peut envoyer des notifications

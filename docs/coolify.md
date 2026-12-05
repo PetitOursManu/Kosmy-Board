@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # Installer Kosmy Board sur Coolify
 
 Ce guide installe Kosmy Board sur un serveur [Coolify](https://coolify.io) (v4), en https, avec ses données

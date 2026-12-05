@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # L'admin dans le Board : guide d'intégration
 
 Une instance reliée au Board par la [connexion unique](integration.md) peut aussi s'administrer **depuis le Board**,

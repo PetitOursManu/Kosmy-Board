@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # Les utilisateurs gérés par le Board : guide d'intégration
 
 Depuis le Board, un administrateur crée les comptes des personnes, choisit **à quelles instances** chacune a accès

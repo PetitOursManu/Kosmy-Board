@@ -62,7 +62,9 @@ export function page({ lang, kicker, title, body }) {
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Kosmy Board</title>
-  <link rel="icon" href="/assets/kosmy-logo.webp" type="image/webp">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -70,7 +72,7 @@ export function page({ lang, kicker, title, body }) {
   <header class="top">
     <div class="top-start">
       <a class="brand" href="/" aria-label="Kosmy Board">
-        <span class="mark"><img src="/assets/kosmy-logo.webp" alt="" width="34" height="34"></span>
+        <span class="mark"><img src="/assets/kosmy-board-logo.webp" alt="" width="34" height="34"></span>
         <span class="serif"><span class="wm">Kosmy </span><em>Board</em></span>
       </a>
     </div>

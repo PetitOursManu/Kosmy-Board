@@ -64,7 +64,7 @@ function layout(title, body) {
   header b{font-size:20px} main{max-width:720px;margin:40px auto;padding:0 20px}
   .card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 0 rgba(0,0,0,.06);margin-bottom:20px}
   .btn{display:inline-block;padding:12px 20px;border-radius:999px;border:0;background:#0d0c0a;color:#f1ede4;font:600 15px system-ui;cursor:pointer;text-decoration:none}
-  .btn.kosmy{background:#0d0c0a;color:#c5f04a} .btn.ghost{background:none;color:#1d1b17;box-shadow:inset 0 0 0 1px #1d1b1733}
+  .btn.kosmy{background:#0d0c0a;color:#c5f04a;display:inline-flex;align-items:center;gap:10px} .btn.kosmy img{border-radius:6px} .btn.ghost{background:none;color:#1d1b17;box-shadow:inset 0 0 0 1px #1d1b1733}
   label{display:block;font:12px ui-monospace,monospace;text-transform:uppercase;margin-top:16px;color:#6f695d}
   input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #1d1b1733;border-radius:8px;font:14px ui-monospace,monospace}
   code{font:13px ui-monospace,monospace;background:#0001;padding:2px 6px;border-radius:4px;word-break:break-all}
@@ -224,7 +224,7 @@ const server = http.createServer(async (req, res) => {
       if (user) return redirect(res, "/admin");
       return send(res, 200, layout("Connexion", `<div class="card"><h1>Connexion</h1>
         <p>Cette appli de démonstration n'a pas de mot de passe : elle confie la connexion à Kosmy Board.</p>
-        ${settings.clientId ? `<a class="btn kosmy" href="/auth/kosmy-board/login">Se connecter avec Kosmy Board</a>` : `<p class="err">La connexion unique n'est pas encore réglée.</p>`}
+        ${settings.clientId ? `<a class="btn kosmy" href="/auth/kosmy-board/login"><img src="${esc(settings.issuer.replace(/\/oidc$/, ""))}/assets/favicon-32.png" alt="" width="22" height="22">Se connecter avec Kosmy Board</a>` : `<p class="err">La connexion unique n'est pas encore réglée.</p>`}
         <p><small><a href="/settings">Réglages OpenID Connect</a></small></p></div>`));
     }
 

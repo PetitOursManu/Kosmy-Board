@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # Se connecter avec Kosmy Board : guide d'intégration
 
 Ce guide décrit comment une appli auto-hébergée (Kanby, Crafty, Lumy, Dashy… ou n'importe quelle autre)
@@ -39,6 +41,10 @@ L'« adresse de l'instance » est celle saisie dans le Board, sans « / » final
   et la création automatique d'un compte à la première connexion (désactivée par défaut, voir plus bas).
 
 Ne jamais afficher le secret une fois enregistré ; permettre de le remplacer.
+
+Pour le bouton « Se connecter avec Kosmy Board », le Board sert son logo : `{adresse du Board}/assets/favicon-32.png`
+(32 px), `favicon-192.png` (192 px) ou `kosmy-board-logo.png` (512 px), sur fond noir. L'adresse du Board est
+l'émetteur sans `/oidc` final. La [démo](../examples/demo-app/server.js) l'affiche ainsi.
 
 ## Le parcours
 

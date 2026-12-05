@@ -1,3 +1,5 @@
+<p align="center"><img src="public/assets/kosmy-board-logo.png" alt="Logo Kosmy Board" width="160"></p>
+
 # Kosmy Board
 
 Les panneaux d'administration de vos instances auto-hébergées (Kanby, Crafty, Lumy, Dashy…), au même endroit.
@@ -201,6 +203,8 @@ y est administrateur) : **Admin** affiche alors son administration dans le Board
 - `public/` : l'interface, en HTML, CSS et JavaScript (modules ES), sans étape de build.
 - `public/js/normalize.js` est partagé par l'interface et le serveur.
 - `public/js/catalog-fallback.json` et `public/assets/logos/` : copie de secours du catalogue de Kosmy Mobile.
+- `public/assets/kosmy-board-logo.webp` (et `.png`, 512 px) : le logo de Kosmy Board ; `favicon-32.png`, `favicon-192.png`
+  et `apple-touch-icon.png` en sont les icônes.
 
 ## Sécurité
 

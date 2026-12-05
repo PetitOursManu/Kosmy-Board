@@ -1,3 +1,5 @@
+<img src="../public/assets/kosmy-board-logo.png" alt="Kosmy Board" width="72">
+
 # L'Assistant et le serveur MCP
 
 L'**Assistant** est un agent IA qui gère vos instances depuis le Board. Vous lui demandez en quelques mots
