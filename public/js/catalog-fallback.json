@@ -1,10 +1,11 @@
 {
   "schema": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-12-12",
   "github": "https://github.com/PetitOursManu",
   "kosmy": {
     "repo": "Kosmy-Mobile",
-    "package": "fr.kosmy.app"
+    "package": "fr.kosmy.app",
+    "app": "kosmyboard"
   },
   "themes": [
     { "id": "fun", "name": { "fr": "Divertissement", "en": "Entertainment" }, "orbit": { "radius": 98, "duration": 40, "start": 210 } },
@@ -89,19 +90,20 @@
     },
     {
       "id": "kanby", "n": "05", "name": "Kanby", "theme": "work",
-      "color": "#22d3ee", "ink": "#04161a", "logo": "logos/kanby.png",
+      "color": "#10b981", "ink": "#04160f", "logo": "logos/kanby.png?v=2",
       "repo": "Kanby", "platforms": ["Web", "Docker"],
       "admin": { "path": "/admin" },
       "languages": ["fr", "en"],
       "screenshots": [
-        { "src": "screenshots/kanby/01.webp", "w": 832, "h": 1800, "caption": { "fr": "Le tableau et ses tâches", "en": "The board and its tasks" } },
-        { "src": "screenshots/kanby/02.webp", "w": 832, "h": 1800, "caption": { "fr": "Le détail d'une tâche", "en": "A task in detail" } },
-        { "src": "screenshots/kanby/03.webp", "w": 832, "h": 1800, "caption": { "fr": "Tous vos tableaux", "en": "All your boards" } },
-        { "src": "screenshots/kanby/04.webp", "w": 832, "h": 1800, "caption": { "fr": "L'administration", "en": "Administration" } }
+        { "src": "screenshots/kanby/01-98498819.webp", "w": 1600, "h": 1000, "caption": { "fr": "Un tableau d'équipe en colonnes", "en": "A team board in columns" } },
+        { "src": "screenshots/kanby/02-557d30fa.webp", "w": 1600, "h": 1000, "caption": { "fr": "Le même tableau en mode sombre", "en": "The same board in dark mode" } },
+        { "src": "screenshots/kanby/03-3fd35969.webp", "w": 1600, "h": 1000, "caption": { "fr": "Le détail d'une carte", "en": "Card details" } },
+        { "src": "screenshots/kanby/04-a4de31f7.webp", "w": 1600, "h": 1000, "caption": { "fr": "Le calendrier du tableau", "en": "The board calendar" } },
+        { "src": "screenshots/kanby/05-eb33401f.webp", "w": 720, "h": 1558, "caption": { "fr": "Kanby sur téléphone", "en": "Kanby on a phone" } }
       ],
       "text": {
-        "fr": { "line": "Un Kanban simple, vivant et auto-hébergé.", "more": "Glisser-déposer · confettis quand c'est terminé · équipes · API" },
-        "en": { "line": "A simple, lively, self-hosted Kanban board.", "more": "Drag and drop · confetti when a task is done · teams · API" }
+        "fr": { "line": "Un Kanban simple, moderne et auto-hébergé.", "more": "Glisser-déposer · calendrier · équipes · agent IA · API" },
+        "en": { "line": "A simple, modern, self-hosted Kanban board.", "more": "Drag and drop · calendar · teams · AI agent · API" }
       }
     },
     {
@@ -152,6 +154,102 @@
       "text": {
         "fr": { "line": "Comprendre sa fiche de paie, ligne par ligne.", "more": "Explications classées par catégories et mots-clés · éditeur riche" },
         "en": { "line": "Understand your payslip, line by line.", "more": "Explanations sorted by category and keyword · rich editor" }
+      }
+    },
+    {
+      "id": "correcty", "n": "09", "name": "Correcty", "theme": "docs",
+      "color": "#1b2f86", "ink": "#ffffff", "logo": "logos/correcty.png",
+      "repo": "Correcty", "platforms": ["Web", "Auto-hébergé", "Extension", "Word · Outlook"],
+      "screenshots": [
+        { "src": "screenshots/correcty/01-be3f1893.webp", "w": 1600, "h": 1000, "caption": { "fr": "La correction, même dans Google Traduction", "en": "Fixes, even in Google Translate" } },
+        { "src": "screenshots/correcty/02-b5dce347.webp", "w": 1600, "h": 1000, "caption": { "fr": "Les fautes soulignées dans Wikipédia", "en": "Mistakes underlined in Wikipedia" } },
+        { "src": "screenshots/correcty/03-232669c6.webp", "w": 1600, "h": 1000, "caption": { "fr": "Sur n'importe quel site", "en": "On any website" } },
+        { "src": "screenshots/correcty/04-321e12cf.webp", "w": 1280, "h": 800, "caption": { "fr": "La correction en direct", "en": "Live checking" } },
+        { "src": "screenshots/correcty/05-d73cff10.webp", "w": 1280, "h": 800, "caption": { "fr": "Relecture IA et suggestions", "en": "AI review and suggestions" } },
+        { "src": "screenshots/correcty/06-efccc552.webp", "w": 1280, "h": 800, "caption": { "fr": "Reformulation FALC", "en": "Plain-language rewrite" } }
+      ],
+      "text": {
+        "fr": { "line": "Le correcteur de français qui n'enregistre rien.", "more": "Correction en direct · relecture IA · reformulation FALC · extension navigateur · Word et Outlook" },
+        "en": { "line": "The French proofreader that stores nothing.", "more": "Live checking · AI review · plain-language rewrite · browser extension · Word and Outlook" }
+      }
+    },
+    {
+      "id": "sprixy", "n": "10", "name": "Sprixy", "theme": "create",
+      "color": "#ff7a18", "ink": "#12303a", "tile": "#fff1e3", "logo": "logos/sprixy.png",
+      "repo": "Sprixy", "platforms": ["Web", "Auto-hébergé", "IA"],
+      "screenshots": [
+        { "src": "screenshots/sprixy/01-dc1628c1.webp", "w": 800, "h": 500, "caption": { "fr": "Générer des assets", "en": "Generating assets" } },
+        { "src": "screenshots/sprixy/02-d60c9311.webp", "w": 800, "h": 500, "caption": { "fr": "L'éditeur de pixels", "en": "The pixel editor" } },
+        { "src": "screenshots/sprixy/03-21ef2ca7.webp", "w": 800, "h": 500, "caption": { "fr": "Une planche de personnage", "en": "A character sheet" } },
+        { "src": "screenshots/sprixy/04-32fab570.webp", "w": 600, "h": 540, "caption": { "fr": "Des planches d'animation", "en": "Animation sheets" } }
+      ],
+      "text": {
+        "fr": { "line": "Le studio IA de pixel art pour vos jeux 2D.", "more": "Sprites · personnages animés · tuiles · export moteurs de jeu · API et MCP" },
+        "en": { "line": "The AI pixel art studio for your 2D games.", "more": "Sprites · animated characters · tilesets · game engine export · API and MCP" }
+      }
+    },
+    {
+      "id": "torry", "n": "11", "name": "Torry", "theme": "fun",
+      "color": "#39347b", "ink": "#fff9e8", "logo": "logos/torry.png",
+      "repo": "Torry", "platforms": ["Emby", "Plugin", "Docker"],
+      "screenshots": [
+        { "src": "screenshots/torry/01-73d434cd.webp", "w": 1120, "h": 1042, "caption": { "fr": "Ajouter un torrent, dans Emby", "en": "Adding a torrent, inside Emby" } },
+        { "src": "screenshots/torry/02-ce0232d7.webp", "w": 1120, "h": 1040, "caption": { "fr": "L'explorateur de fichiers", "en": "The file explorer" } },
+        { "src": "screenshots/torry/03-29330bed.webp", "w": 1120, "h": 1046, "caption": { "fr": "Les réglages", "en": "Settings" } }
+      ],
+      "text": {
+        "fr": { "line": "Des torrents téléchargés directement dans votre serveur Emby.", "more": "Liens magnet et .torrent · choix des fichiers · suivi en direct · rangement par type" },
+        "en": { "line": "Torrents downloaded straight into your Emby server.", "more": "Magnet links and .torrent files · file selection · live progress · sorted by type" }
+      }
+    },
+    {
+      "id": "kosmyboard", "n": "12", "name": "Kosmy Board", "theme": "work",
+      "color": "#c5f04a", "ink": "#0d0c0a", "logo": "logos/kosmyboard.png",
+      "repo": "Kosmy-Board", "platforms": ["Web", "Android", "Auto-hébergé"],
+      "languages": ["fr", "en"],
+      "screenshots": [
+        { "src": "screenshots/kosmyboard/01-b7e7ac4a.webp", "w": 1440, "h": 900, "caption": { "fr": "Vos instances, avec l'assistant", "en": "Your instances, with the assistant" } },
+        { "src": "screenshots/kosmyboard/02-ce4d91db.webp", "w": 1440, "h": 900, "caption": { "fr": "L'admin d'une appli dans le Board", "en": "An app's admin in the Board" } },
+        { "src": "screenshots/kosmyboard/03-2a68a121.webp", "w": 1440, "h": 900, "caption": { "fr": "Qui voit quoi", "en": "Who sees what" } },
+        { "src": "screenshots/kosmyboard/04-17288d63.webp", "w": 1440, "h": 900, "caption": { "fr": "Toute l'équipe", "en": "Everyone on your Board" } },
+        { "src": "screenshots/kosmyboard/05-b98ab441.webp", "w": 1440, "h": 900, "caption": { "fr": "Les nouvelles de vos applis", "en": "Your apps' news" } },
+        { "src": "screenshots/kosmyboard/06-71d9837a.webp", "w": 1440, "h": 900, "caption": { "fr": "Une seule connexion", "en": "One sign-in" } },
+        { "src": "screenshots/kosmyboard/07-1d86f655.webp", "w": 720, "h": 1558, "caption": { "fr": "Le Board sur téléphone", "en": "The Board on a phone" } }
+      ],
+      "text": {
+        "fr": { "line": "L'admin de toutes vos instances, au même endroit.", "more": "Connexion unique · comptes et accès · assistant IA et MCP · synchronisé avec l'onglet Admin de Kosmy" },
+        "en": { "line": "The admin of all your instances, in one place.", "more": "Single sign-on · accounts and access · AI assistant and MCP · in sync with Kosmy's Admin tab" }
+      }
+    },
+    {
+      "id": "threadlines", "n": "13", "name": "Threadlines", "theme": "work",
+      "color": "#6e94fa", "ink": "#0a0f1f", "logo": "logos/threadlines.png",
+      "repo": "threadlines", "platforms": ["Desktop", "Web", "Android", "Docker"],
+      "text": {
+        "fr": { "line": "L'atelier de vos agents de code, jusque dans votre poche.", "more": "Claude Code, Codex, OpenCode, Cursor… dans un même fil · pull requests, navigateur et Git à côté du chat · appli Android reliée à votre ordinateur par QR code · alertes quand un fil a besoin de vous · version communautaire, fork de Threadlines" },
+        "en": { "line": "The workshop for your coding agents, now in your pocket.", "more": "Claude Code, Codex, OpenCode, Cursor… in one thread · pull requests, a browser and Git beside the chat · Android app paired with your computer by QR code · alerts when a thread needs you · community build, a fork of Threadlines" }
+      },
+      "android": {
+        "name": "Threadlines Mobile",
+        "package": "io.github.petitoursmanu.threadlines",
+        "repo": "threadlines",
+        "assetPattern": "^threadlines-mobile-[0-9.]+(-[0-9]+)?\\.apk$"
+      }
+    },
+    {
+      "id": "tossy", "n": "14", "name": "Tossy", "theme": "work",
+      "color": "#f23d5c", "ink": "#1f0710", "logo": "logos/tossy.png",
+      "repo": "Tossy", "platforms": ["Web", "Android", "Auto-hébergé"],
+      "admin": { "path": "/" },
+      "languages": ["fr", "en"],
+      "text": {
+        "fr": { "line": "Vos fichiers d'un appareil à l'autre, en deux gestes.", "more": "Transfert direct, sur le même réseau ou à travers Internet · menu Partager d'Android · textes et liens · comptes privés" },
+        "en": { "line": "Your files from one device to another, in two taps.", "more": "Direct transfer, on the same network or across the Internet · Android Share menu · text and links · private accounts" }
+      },
+      "android": {
+        "name": "Tossy",
+        "package": "app.tossy",
+        "repo": "Tossy"
       }
     }
   ]

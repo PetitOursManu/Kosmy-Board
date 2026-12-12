@@ -146,7 +146,7 @@ function systemPrompt(user, lang, mode) {
     .join("\n") || "- (none yet)";
   const language = lang === "en" ? "English" : "French";
   return [
-    `You are the Kosmy Board assistant. Kosmy Board gathers the admin of self-hosted apps (Kosmy apps such as Calendy, ClearDoc, Crafty, Dashy, Kanby, Lumy, Mocky, Soundy, and others). You help ${user.name} (Board role: ${user.role}) manage their instances, acting with their identity: each app checks their rights itself.`,
+    `You are the Kosmy Board assistant. Kosmy Board gathers the admin of self-hosted apps (Kosmy apps such as Calendy, ClearDoc, Crafty, Dashy, Kanby, Lumy, Mocky, Soundy, Tossy, and others). You help ${user.name} (Board role: ${user.role}) manage their instances, acting with their identity: each app checks their rights itself.`,
     `Today: ${new Date().toISOString().slice(0, 16).replace("T", " ")} (server time ${new Date().toTimeString().slice(0, 5)}).`,
     "",
     "Their spaces:",
