@@ -444,7 +444,7 @@ export const TOOLS = [
   {
     name: "add_space",
     admin: true,
-    description: "Add an instance to the Board (shared: Board administrators see it, others only once given access). For a Kosmy app, give appId (calendy, cleardoc, crafty, dashy, kanby, lumy, mocky, soundy…): its admin path is filled in.",
+    description: "Add an instance to the Board (shared: Board administrators see it, others only once given access). For a Kosmy app, give appId (calendy, cleardoc, crafty, dashy, kanby, lumy, mocky, soundy, tossy…): its admin path is filled in.",
     parameters: S({
       name: { type: "string" },
       url: { type: "string", description: "Instance address, e.g. https://kanby.example.com" },
