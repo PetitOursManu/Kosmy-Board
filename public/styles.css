@@ -57,7 +57,8 @@ em { font-style: italic; }
   padding: 0 var(--gutter); border-bottom: 1px solid var(--line);
   background: rgba(13, 12, 10, .92);
 }
-.top-start { display: flex; align-items: center; gap: 32px; min-width: 0; }
+/* Le côté gauche garde sa largeur : quand la place manque, c'est le nom du compte, à droite, qui se raccourcit. */
+.top-start { display: flex; align-items: center; gap: 32px; flex: none; }
 .brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .brand .serif { font-size: 28px; line-height: 1; }
 .brand em { color: var(--mute); transition: color .4s; }
@@ -67,10 +68,10 @@ em { font-style: italic; }
 .brand:hover .mark img { transform: scale(1.3) rotate(-12deg); }
 .back-kosmy { font-size: 12px; color: var(--mute); transition: color .2s; white-space: nowrap; }
 .back-kosmy:hover { color: var(--paper); }
-.top-end { display: flex; align-items: center; gap: 24px; }
-.status { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--mute); white-space: nowrap; }
+.top-end { display: flex; align-items: center; gap: 24px; min-width: 0; }
+.status { display: flex; align-items: center; gap: 8px; flex: none; font-size: 11px; color: var(--mute); white-space: nowrap; }
 .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--signal); animation: blink 1.6s steps(2) infinite; }
-.lang { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.lang { display: flex; flex: none; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
 .lang-btn {
   font-size: 11px; letter-spacing: .06em; color: var(--mute); background: none; border: 0;
   padding: 5px 10px; border-radius: 999px; transition: color .25s, background .25s;
@@ -79,9 +80,9 @@ em { font-style: italic; }
 .lang-btn[aria-pressed="true"] { background: var(--signal); color: var(--bg); }
 .account-link {
   display: inline-flex; align-items: center; gap: 10px; font-size: 11px; color: var(--text-2); transition: color .2s;
-  max-width: 180px; white-space: nowrap;
+  max-width: 180px; min-width: 30px; white-space: nowrap;
 }
-.account-link span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.account-link span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .account-link:hover, .account-link[aria-current="page"] { color: var(--paper); }
 .avatar {
   display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
@@ -168,7 +169,10 @@ select.input option { background: var(--panel); color: var(--paper); }
 .chip:disabled { opacity: .35; cursor: default; }
 .chip:disabled:hover { color: var(--text-2); border-color: var(--line-strong); }
 .chip small { font-size: inherit; opacity: .6; margin-left: 6px; }
-.count { font-size: 11px; color: var(--mute); white-space: nowrap; display: flex; align-items: center; gap: 14px; }
+.count { font-size: 11px; color: var(--mute); white-space: nowrap; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 14px; }
+/* Le tri occupe sa propre ligne, au-dessus du nombre de résultats. */
+.sort { flex-basis: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.sort .text-btn[aria-pressed="true"] { opacity: 1; color: var(--signal); }
 
 /* ---------- Tuile de logo ---------- */
 .logo {
@@ -495,6 +499,7 @@ textarea.input { resize: vertical; min-height: 48px; font-size: 15px; font-famil
   .page-head, .auth, .edit, .admin-head { grid-template-columns: minmax(0, 1fr); }
   .edit-aside { position: static; }
   .toolbar { grid-template-columns: 1fr; }
+  .count, .sort { justify-content: flex-start; }
   .section { grid-template-columns: 1fr; }
   .list-foot { grid-template-columns: 1fr; }
   .status { display: none; }
@@ -543,6 +548,28 @@ textarea.input { resize: vertical; min-height: 48px; font-size: 15px; font-famil
   .brand em { color: var(--paper); }
   .back-kosmy { font-size: 11px; }
   .btn { padding: 14px 20px; }
+}
+
+/* En-tête d'une personne connectée, sur petit écran : la langue, les icônes et le compte gardent leur place.
+   On retire, dans l'ordre, le lien « ← Kosmy » (repris dans le pied de page), « Kosmy », puis « Board » : le logo reste. */
+.foot-kosmy { display: none; }
+@media (max-width: 600px) {
+  .signed-in .back-kosmy { display: none; }
+  .signed-in .foot-kosmy:not([hidden]) { display: inline; }
+}
+@media (max-width: 520px) {
+  .signed-in .top-end { gap: 8px; }
+  .signed-in .brand .wm { display: none; }
+  .signed-in .brand em { color: var(--paper); }
+}
+@media (max-width: 440px) {
+  .signed-in .brand .serif { display: none; }
+}
+@media (max-width: 350px) {
+  .signed-in .top { gap: 12px; }
+  .signed-in .top-end { gap: 6px; }
+  .signed-in .top .bell { width: 34px; height: 34px; }
+  .signed-in .lang-btn { padding: 5px 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
