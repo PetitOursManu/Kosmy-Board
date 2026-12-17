@@ -64,11 +64,15 @@ function updateHeader() {
   $$(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("#foot-note").textContent = t("footNote");
 
-  const kosmy = $("#kosmy-link");
-  kosmy.hidden = !state.config.kosmyUrl;
-  if (state.config.kosmyUrl) kosmy.href = state.config.kosmyUrl;
-  kosmy.textContent = t("backToKosmy");
+  // Le lien vers Kosmy existe deux fois : dans l'en-tête, et dans le pied de page pour les petits écrans.
+  for (const kosmy of $$("#kosmy-link, #kosmy-link-foot")) {
+    kosmy.hidden = !state.config.kosmyUrl;
+    if (state.config.kosmyUrl) kosmy.href = state.config.kosmyUrl;
+    kosmy.textContent = t("backToKosmy");
+  }
 
+  // Connecté, l'en-tête porte aussi les icônes et le compte : la feuille de style le resserre sur petit écran.
+  document.body.classList.toggle("signed-in", Boolean(state.user));
   const acc = $("#account-link");
   acc.hidden = !state.user;
   if (state.user) {

@@ -3,12 +3,21 @@ import { api } from "../api.js";
 import { state, titleHtml } from "../app.js";
 import { errorText, lang, relTime, t } from "../i18n.js";
 import { hostOf, isCleartext, isLocalHost, spaceUrl } from "../normalize.js";
+import { SORTS, sortSpaces } from "../sort.js";
 import { check, getStatus, onStatus, checkable } from "../status.js";
 import { $, $$, colorsOf, confirmBox, esc, logoTile, reducedMotion, toast } from "../ui.js";
 import { mountChat } from "./chat.js";
 
+const SORT_KEY = "kosmy-board-sort";
+
 let query = "";
 let theme = "all";
+/** L'ordre de la liste, gardé sur ce navigateur. */
+let sort = "recent";
+try {
+  const saved = localStorage.getItem(SORT_KEY);
+  if (SORTS.includes(saved)) sort = saved;
+} catch { /* stockage indisponible : ordre par défaut */ }
 
 const appOf = (s) => (s.appId ? state.catalog?.appById[s.appId] : undefined);
 const themeOf = (s) => appOf(s)?.theme ?? "other";
@@ -110,6 +119,17 @@ function chipsHtml(spaces) {
   return list
     .map((c) => `<button class="chip mono" type="button" data-theme="${esc(c.id)}" aria-pressed="${theme === c.id}" ${counts[c.id] ? "" : "disabled"}>${esc(c.name)}<small>${counts[c.id] ?? 0}</small></button>`)
     .join("");
+}
+
+function sortHtml() {
+  const options = [
+    { id: "recent", name: t("sortRecent"), hint: t("sortRecentHint") },
+    { id: "name", name: t("sortName"), hint: t("sortNameHint") },
+  ];
+  return `<div class="sort" role="group" aria-label="${esc(t("sortLabel"))}">
+    <span aria-hidden="true">${esc(t("sortShort"))}</span>
+    ${options.map((o) => `<button class="text-btn mono" type="button" data-sort="${o.id}" aria-pressed="${sort === o.id}" title="${esc(o.hint)}">${esc(o.name)}</button>`).join("")}
+  </div>`;
 }
 
 /** Applique la recherche et le filtre sans reconstruire la liste (le champ garde le focus). */
@@ -252,7 +272,7 @@ const homeAssistantSetup = () => (state.user.role === "admin"
   : "");
 
 export function renderList(main, { rerender = false } = {}) {
-  const spaces = state.spaces ?? [];
+  const spaces = sortSpaces(state.spaces ?? [], sort, lang);
   const animate = !rerender && !reducedMotion();
   const anyHttpUnchecked = spaces.some((s) => !checkable(spaceUrl(s)));
   const ai = state.assistant?.configured;
@@ -281,7 +301,7 @@ export function renderList(main, { rerender = false } = {}) {
             <span class="kbd mono" aria-hidden="true">/</span>
           </div>
           <div class="chips" role="group" aria-label="${esc(t("themesLabel"))}">${chipsHtml(spaces)}</div>
-          <div class="count mono"><span id="count" aria-live="polite"></span><button class="text-btn mono" type="button" id="recheck">↻ ${esc(t("recheck"))}</button></div>
+          <div class="count mono">${sortHtml()}<span id="count" aria-live="polite"></span><button class="text-btn mono" type="button" id="recheck">↻ ${esc(t("recheck"))}</button></div>
         </div>
         <div class="rows" id="rows">
           ${spaces.map((s, i) => rowHtml(s, i, animate)).join("")}
@@ -307,6 +327,15 @@ export function renderList(main, { rerender = false } = {}) {
     applyFilter(main);
   });
   $("#recheck", main).addEventListener("click", () => checkAll(true));
+  $(".sort", main).addEventListener("click", (e) => {
+    const next = e.target.closest("[data-sort]")?.dataset.sort;
+    if (!next || next === sort) return;
+    sort = next;
+    try { localStorage.setItem(SORT_KEY, sort); } catch { /* choix non mémorisé */ }
+    // La liste est redessinée dans le nouvel ordre : on rend le focus au bouton choisi.
+    renderList(main, { rerender: true });
+    $(`[data-sort="${sort}"]`, main)?.focus();
+  });
 
   $("#rows", main).addEventListener("click", (e) => {
     const row = e.target.closest(".row");
